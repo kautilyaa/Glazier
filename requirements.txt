@@ -1,0 +1,24 @@
+# Python 3.12+ Required
+
+# Core Dependencies
+mss>=9.0.1                   # Screen capture (fastest)
+paddleocr>=2.7.0             # OCR (primary)
+easyocr>=1.7.0               # OCR (fallback)
+deep-translator>=1.11.4      # Translation API wrapper
+opencv-python>=4.8.1         # Image processing, inpainting
+Pillow>=10.1.0               # Text rendering
+numpy>=1.26.0                # Array operations (Python 3.12 compatible)
+
+# Optional/Advanced
+lama-cleaner>=1.2.0          # AI inpainting (quality mode)
+transformers>=4.35.0         # Offline translation models
+langdetect>=1.0.9            # Language detection
+psutil>=5.9.6                # System resource monitoring
+
+# UI Framework
+pystray>=0.19.5              # System tray icon
+keyboard>=0.13.5             # Global hotkeys
+
+# Development/Testing (optional)
+pytest>=7.4.0               # Testing framework
+pytest-cov>=4.1.0            # Test coverage
