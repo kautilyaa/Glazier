@@ -183,6 +183,8 @@ Set **Capture** in Settings to **Focused window** or **Full screen**. On macOS, 
 
 At startup you will see either **PaddleOCR initialized** or **EasyOCR initialized** (or on macOS, **Skipping PaddleOCR on macOS... Using EasyOCR**).
 
+**Installation:** If you install this project using `uv sync` or `pip install -r requirements.txt`, both **PaddleOCR** and **EasyOCR** are installed automatically on supported platforms. For manual or advanced PaddleOCR setup (GPU builds, macOS-specific wheels), see the **OCR engine** section in `README.md`.
+
 ## Platform Notes (macOS / Linux)
 
 ### macOS
@@ -196,15 +198,15 @@ At startup you will see either **PaddleOCR initialized** or **EasyOCR initialize
 ### Linux
 
 - **Focused-window capture:** Requires **xdotool** (e.g. `sudo apt install xdotool` or `sudo dnf install xdotool`). Without it, focused-window mode falls back to full screen.
+- Other behavior matches Windows (tray and hotkeys enabled by default; no extra flags required).
 
-### Environment Variables (optional)
+### Windows
 
-| Variable | Effect |
-|----------|--------|
-| `GLAZIER_MACOS_TRAY=1` | Enable system tray on macOS |
-| `GLAZIER_MACOS_HOTKEYS=1` | Enable global hotkeys on macOS |
-| `GLAZIER_MACOS_USE_PADDLE=1` | Use PaddleOCR on macOS (default: EasyOCR only) |
-| `PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK` | Set automatically by the app (do not need to set) |
+- **System tray and global hotkeys:** Enabled by default; no extra setup required.
+- **OCR:** Uses PaddleOCR (with EasyOCR fallback) as long as dependencies are installed via `uv sync` or `pip install -r requirements.txt`.
+- **Display:** OpenCV window runs in its own thread; no special flags required.
+
+For a complete list of optional macOS environment variables and more platform notes, see the `macOS` and `OCR engine` sections in `README.md`.
 
 ## Troubleshooting
 

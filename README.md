@@ -305,8 +305,8 @@ gantt
 ## 🛠️ Technology Stack
 
 - **Python 3.12+** - Modern Python with latest features
-- **PaddleOCR** - Fast, accurate OCR with GPU support (primary)
-- **EasyOCR** - Fallback OCR engine for reliability
+- **PaddleOCR** - Fast, accurate OCR with GPU support (primary on Windows/Linux)
+- **EasyOCR** - Fallback OCR engine and default on macOS
 - **Google Translate API** - High-quality translation
 - **OpenCV** - Image processing and inpainting
 - **LaMa AI** - Advanced inpainting for complex backgrounds
@@ -356,6 +356,18 @@ gantt
 
 For more troubleshooting tips, see `USER_GUIDE.md`.
 
+## Windows and Linux
+
+On Windows and most Linux distributions, everything works out of the box after installation:
+
+- **OpenCV window:** Runs in its own thread (no special flags needed).
+- **System tray and global hotkeys:** Enabled by default; no environment variables required.
+- **Focused-window capture:**  
+  - **Windows:** Uses native Win32 APIs to track the active window.  
+  - **Linux:** Uses `xdotool` when available. Install it with `sudo apt install xdotool` (Debian/Ubuntu) or `sudo dnf install xdotool` (Fedora/RHEL). Without it, focused-window mode falls back to full-screen capture.
+
+All platforms share the same configuration (`app_config.json`) and controls described above.
+
 ## 🍎 macOS
 
 On macOS the app applies workarounds so it runs reliably (avoids CFData crashes and OpenCV GUI issues).
@@ -386,7 +398,28 @@ On macOS the app applies workarounds so it runs reliably (avoids CFData crashes 
 - **Windows / Linux:** The app uses **PaddleOCR** first if it’s installed, then falls back to **EasyOCR** if PaddleOCR fails or isn’t available.
 - **macOS:** The app uses **EasyOCR only** by default. PaddleOCR is **not** loaded so we avoid a known crash (`__CFDataValidateRange` in Core Foundation) that happens when Paddle/PaddleX runs on macOS.
 
-**How to use PaddleOCR**
+### Installing PaddleOCR and EasyOCR
+
+On all platforms, running **either**:
+
+- `uv sync` (recommended), or  
+- `pip install -r requirements.txt`
+
+will install both `paddleocr` and `easyocr` as declared in `pyproject.toml` / `requirements.txt`.
+
+If you need to install them manually:
+
+- **Windows / Linux (CPU, basic setup)**  
+  ```bash
+  pip install paddleocr easyocr
+  ```
+  For GPU-accelerated PaddleOCR, follow the official PaddleOCR/PaddlePaddle installation guide for your CUDA / driver stack.
+
+- **macOS**  
+  - **EasyOCR** is installed automatically with the normal project dependencies.  
+  - **PaddleOCR** is **opt-in** and may be unstable on some macOS setups. If you choose to enable it, follow the official PaddleOCR documentation for macOS to install a supported `paddlepaddle` build, then set `GLAZIER_MACOS_USE_PADDLE=1` as shown below.
+
+### How to use PaddleOCR
 
 1. **Windows / Linux**  
    Install PaddleOCR (e.g. `pip install paddlepaddle paddleocr` or via your project’s requirements). The app will pick it up automatically and use it before EasyOCR.
